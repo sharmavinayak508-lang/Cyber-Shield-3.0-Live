@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Shield 3.0 Live V5 - Bulletin - Company Portal</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+:root{--bg:#080a12;--card:#12151f;--line:#2a2f45;--txt:#fff;--mut:#9aa3b8;--acc:#ffaa00;--accTxt:#000}
+[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--line:#ddd;--txt:#111;--mut:#666;--acc:#ff7a00;--accTxt:#fff}
+[data-theme="fire"]{--bg:#140806;--card:#1e0f0a;--line:#4a1e10;--txt:#fff;--mut:#d8a894;--acc:#ff3d00;--accTxt:#fff}
+[data-theme="cyber"]{--bg:#020a12;--card:#071a2a;--line:#0f3a5a;--txt:#eafcff;--mut:#8fd8ff;--acc:#00e5ff;--accTxt:#000}
+[data-theme="blue"]{--bg:#060a1a;--card:#0d1430;--line:#1e2f6a;--txt:#fff;--mut:#aab8e8;--acc:#3b82f6;--accTxt:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--txt)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:19px}.logo span{color:var(--acc)}.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,textarea{padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:14px}
+input,textarea{width:100%}textarea{min-height:64px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 57px)}
+.hero{position:relative;overflow:hidden;background:#000;min-height:320px}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroTxt{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));color:#fff}
+.heroTxt h1{margin:0;font-size:36px;line-height:1.05}.heroTxt h1 span{color:#ffaa00}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700;color:#fff}
+.side{display:flex;align-items:center;justify-content:center;padding:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:520px}
+h2{margin:0 0 6px}.muted{color:var(--mut);font-size:13px}label{display:block;margin:12px 0 6px;font-size:13px;font-weight:700}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:var(--acc);color:var(--accTxt);font-weight:900;font-size:15px;cursor:pointer;margin-top:14px}
+.btn2{background:var(--bg);color:var(--txt);border:1px solid var(--line);padding:9px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.badge{background:var(--acc);color:var(--accTxt);padding:5px 10px;border-radius:99px;font-weight:800;font-size:12px}
+.msg{min-height:20px;font-size:13px;margin-top:10px;color:#ff6b6b}.msg.ok{color:#2ecc71}.hide{display:none!important}
+.wrap{max-width:1220px;margin:0 auto;padding:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{font-size:26px;display:block}.stat span{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font-weight:700}.tabs button.on{background:var(--acc);color:var(--accTxt)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}.g{background:#2ecc71}.r{background:#ff4d4d}.y{background:#ffaa00}.b{background:#3b82f6}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.kv{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}.note{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:12px;font-size:13px}
+.globe{background:radial-gradient(circle at 50% 40%, #1a3a5a, #071a2a 70%);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.pin{display:inline-block;margin:6px;padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:700}
+.cfg{background:#1a1405;border:1px solid #ffaa00;color:#fff;border-radius:12px;padding:12px;font-size:13px}
+@media(max-width:860px){.split{grid-template-columns:1fr}.grid4,.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="top"><div class="logo">🦅 CYBER <span>SHIELD</span> 3.0 Live</div><div class="flex">
+<label style="margin:0">Theme</label><select id="themeSel" onchange="setTheme(this.value)"><option value="dark">🌑 Dark</option><option value="light">☀️ Light</option><option value="fire">🔥 Fire</option><option value="cyber">💙 Cyber</option><option value="blue">🔷 Blue</option></select>
+<label style="margin:0">Language</label><select id="langSel" onchange="setLang(this.value)"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="ar">العربية</option><option value="ur">اردو</option></select>
+<span class="badge" id="whoBadge">Not Logged In</span><button class="btn2 hide" id="logoutBtn" onclick="logout()">Logout</button></div></div>
+
+<div id="loginPage" class="split">
+<div class="hero"><img src="eagle.png" onerror="this.style.display='none'"><div class="heroTxt"><h1>Security,<br><span>without friction.</span></h1><p>1 Super Admin → 3 Admin → Har Admin ki 1 Team. Super Admin Globe se sabki Live Location dekhega. Admin daily Task dega. Employee apni Report khud banayega.</p><div class="pills"><span>🌍 Globe - Super Admin Only</span><span>✅ Daily Task</span><span>📊 Progress Report</span><span>📍 Live Location</span><span>🕒 Visit Log</span></div></div></div>
+<div class="side"><div class="card">
+<div class="flex" style="justify-content:space-between"><h2 data-i18n="welcome">Welcome back</h2><span class="badge">LIVE</span></div><p class="muted">Sign in to continue.</p>
+<div class="flex" style="margin-top:10px"><button class="btn2" onclick="switchTab('signin')">Sign In</button><button class="btn2" onclick="switchTab('signup')">Create Account</button></div>
+<div id="signinBox"><label>Email</label><input id="inEmail" type="email" placeholder="you@company.com"><label>Password</label><input id="inPass" type="password" placeholder="Password"><button class="btn" onclick="doSignIn()">Sign In →</button><button class="btn2" style="width:100%;margin-top:8px" onclick="forgotPass()">Forgot Password?</button>
+<p class="muted" style="margin-top:10px"><b>Demo - 1 Click:</b></p><div class="flex"><button class="btn2" onclick="quick('vinayak@company.com')">👑 Vinayak - Super Admin</button><button class="btn2" onclick="quick('anjali@company.com')">🛡️ Anjali - Admin Alpha</button><button class="btn2" onclick="quick('arjun@company.com')">🛡️ Arjun - Admin Beta</button><button class="btn2" onclick="quick('neha@company.com')">🛡️ Neha - Admin Gamma</button><button class="btn2" onclick="quick('rahul@company.com')">👤 Rahul - Employee Alpha</button></div></div>
+<div id="signupBox" class="hide"><label>Full Name</label><input id="upName" placeholder="Full Name"><label>Email</label><input id="upEmail" type="email" placeholder="you@company.com"><label>Password</label><input id="upPass" type="password" placeholder="Min 6 characters"><button class="btn" onclick="doSignUp()">Create Account →</button><p class="muted">New account Employee banega. Super Admin Admin banayega.</p></div>
+<div id="loginMsg" class="msg"></div>
+<div class="cfg">⚠️ <b>Firebase Setup - 1 baar:</b> Firebase Console → Project Settings → Web App → Config copy karke neeche <b>firebaseConfig</b> me daal do. <span id="fbStat">Checking...</span></div>
+<p class="muted" style="margin-top:10px">Structure: <b>Vinayak Sharma (Super Admin)</b> → Anjali (Alpha) / Arjun (Beta) / Neha (Gamma) → Har Team ke Users</p>
+</div></div></div>
+
+<div id="portalPage" class="wrap hide">
+<div class="flex" style="justify-content:space-between"><div><h2 id="greet">Welcome</h2><p class="muted" id="greetSub"></p></div><span class="badge" id="roleBadge"></span></div>
+<div id="lockBanner" class="hide" style="background:#ff4d4d;color:#fff;border-radius:12px;padding:14px;font-weight:800;margin-bottom:12px">🔒 SYSTEM LOCKED BY SUPER ADMIN - Sab band hai. Sirf Super Admin khol sakta hai. Reason: <span id="lockReasonTxt"></span></div><div class="note" id="ruleNote"></div><div class="tabs" id="tabs"></div>
+
+<div id="tab-bulletin" class="hide"><div id="bulletinBox"></div></div>
+<div id="tab-dashboard"><div id="bulletinTop" style="margin-bottom:12px"></div><div class="grid4" id="stats"></div><div class="grid3" style="margin-top:12px" id="teamCards"></div><div class="grid2" style="margin-top:12px"><div class="kv"><h3>Team-wise Chart - Present / Working</h3><div id="chart"></div></div><div class="kv"><h3>Company Rules</h3><div id="rulesBox"></div></div></div></div>
+
+<div id="tab-globe" class="hide"><div class="globe"><h2>🌍 GLOBE - LIVE LOCATION - SUPER ADMIN ONLY</h2><p class="muted" style="color:#cfeaff">Ye Globe sirf Super Admin dekh sakta hai. Admin ko ye nahi dikhega. Har pin = 1 banda, is time pe kahan hai.</p><div id="globePins"></div><div class="flex" style="justify-content:center;margin-top:10px"><button class="btn2" onclick="filterGlobe('all')">All</button><button class="btn2" onclick="filterGlobe('Alpha')">Team Alpha</button><button class="btn2" onclick="filterGlobe('Beta')">Team Beta</button><button class="btn2" onclick="filterGlobe('Gamma')">Team Gamma</button><button class="btn2" onclick="filterGlobe('Admin')">Sirf Admin</button></div></div><div id="globeTable" style="margin-top:12px"></div></div>
+
+<div id="tab-team" class="hide"><div class="flex"><input id="searchBox" placeholder="Search..." oninput="renderTeam()" style="max-width:320px"><button class="btn2" onclick="addEmp()">+ Add Employee (Super Admin)</button></div><div id="teamBox" style="margin-top:12px"></div></div>
+
+<div id="tab-tasks" class="hide"><div id="taskBox"></div></div>
+
+<div id="tab-visit" class="hide"><div id="visitBox"></div></div>
+
+<div id="tab-report" class="hide"><div id="reportBox"></div></div>
+
+<div id="tab-my" class="hide"><div id="myBox"></div></div>
+<div id="tab-location" class="hide"><div class="grid4" id="locStats"></div><div id="locBox" style="margin-top:12px"></div></div>
+<div id="tab-complaints" class="hide"><div id="compBox"></div></div>
+<div id="tab-leave" class="hide"><div id="leaveBox"></div></div>
+<div id="tab-rules" class="hide"><div id="rulesEdit"></div></div>
+</div>
+
+<script>
+// ===== FIREBASE CONFIG =====
+const firebaseConfig = { apiKey:"PASTE_YOUR_API_KEY_HERE", authDomain:"cyber-shield-11c28.firebaseapp.com", projectId:"cyber-shield-11c28", storageBucket:"cyber-shield-11c28.appspot.com", messagingSenderId:"PASTE_SENDER_ID", appId:"PASTE_APP_ID" };
+const SUPER_ADMIN_EMAIL = "vinayak@company.com";
+let fbReady=false, db=null, auth=null;
+try{ if(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE")){ firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); fbReady=true; } }catch(e){}
+document.getElementById('fbStat').innerText = fbReady ? '✅ Firebase Connected - Live' : '⚠️ Demo Mode - Config dalne ke baad Live';
+
+// ===== LANGUAGE 5 =====
+const LANG={en:{welcome:"Welcome back"},hi:{welcome:"फिर से स्वागत है"},ta:{welcome:"மீண்டும் வருக"},ar:{welcome:"أهلاً بعودتك"},ur:{welcome:"واپسی پر خوش آمدید"}};
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t==='dark'?'':t); localStorage.setItem('cyber_theme',t); document.getElementById('themeSel').value=t; }
+function setLang(l){ localStorage.setItem('cyber_lang',l); document.getElementById('langSel').value=l; document.querySelectorAll('[data-i18n]').forEach(el=>{ let k=el.getAttribute('data-i18n'); if(LANG[l]&&LANG[l][k]) el.innerText=LANG[l][k]; }); document.body.style.direction=(l==='ar'||l==='ur')?'rtl':'ltr'; }
+setTheme(localStorage.getItem('cyber_theme')||'dark'); setLang(localStorage.getItem('cyber_lang')||'en');
+
+// ===== DATA - 1 SUPER ADMIN -> 3 ADMIN -> HAR ADMIN KI 1 TEAM =====
+let EMP=[
+{id:'sa1',name:'Vinayak Sharma',email:'vinayak@company.com',role:'super_admin',team:'Owner',adminId:'',salary:0,working:340,present:340,absent:0,late:0,paidUsed:2,unpaidUsed:0,loc:'Inside Company',checkIn:'08:58',checkOut:'18:05',today:'7h 22m',dist:'Inside - 10m',status:'Inside Company',went:'-',back:'-',totalDist:'0.5 km',tasks:[],visits:[],complaints:[]},
+{id:'a1',name:'Anjali Admin',email:'anjali@company.com',role:'admin',team:'Alpha',adminId:'sa1',salary:45000,working:340,present:332,absent:8,late:2,paidUsed:5,unpaidUsed:1,loc:'Inside Company',checkIn:'09:05',checkOut:'18:00',today:'7h 10m',dist:'Inside - 30m',status:'Inside Company',went:'-',back:'-',totalDist:'1.2 km',tasks:[],visits:[],complaints:[]},
+{id:'a2',name:'Arjun Admin',email:'arjun@company.com',role:'admin',team:'Beta',adminId:'sa1',salary:45000,working:340,present:330,absent:10,late:3,paidUsed:4,unpaidUsed:1,loc:'Customer Visit',checkIn:'09:00',checkOut:'-',today:'6h 30m',dist:'Customer Site - 4.2 km',status:'Customer Visit',went:'10:30',back:'13:15',totalDist:'8.4 km',tasks:[],visits:[{type:'Customer Visit',place:'Sharma Traders, Yamunanagar',went:'10:30',back:'13:15',report:'Client ko demo diya, order confirm hua'}],complaints:[]},
+{id:'a3',name:'Neha Admin',email:'neha@company.com',role:'admin',team:'Gamma',adminId:'sa1',salary:45000,working:340,present:328,absent:12,late:2,paidUsed:6,unpaidUsed:0,loc:'Off-Site',checkIn:'09:10',checkOut:'-',today:'5h 40m',dist:'Off-Site - 3.1 km',status:'Off-Site',went:'11:00',back:'-',totalDist:'6.2 km',tasks:[],visits:[{type:'Off-Site',place:'Field Work - Market',went:'11:00',back:'-',report:'Market visit - pending'}],complaints:[]},
+{id:'u1',name:'Rahul Kumar',email:'rahul@company.com',role:'employee',team:'Alpha',adminId:'a1',salary:28000,working:340,present:330,absent:10,late:4,paidUsed:6,unpaidUsed:2,loc:'Inside Company',checkIn:'09:12',checkOut:'17:55',today:'6h 50m',dist:'Inside - 45m',status:'Inside Company',went:'-',back:'-',totalDist:'0.8 km',tasks:[{title:'Morning attendance report',assigned:'08:00',assignedBy:'Anjali',status:'Completed',completed:'10:20',duration:'2h 20m',days:0,note:'Time pe complete'}],visits:[],complaints:[{t:'Salary late aayi',s:'Pending',r:''}]},
+{id:'u2',name:'Priya Singh',email:'priya@company.com',role:'employee',team:'Alpha',adminId:'a1',salary:25000,working:340,present:325,absent:15,late:2,paidUsed:9,unpaidUsed:1,loc:'Customer Visit',checkIn:'09:20',checkOut:'-',today:'5h 10m',dist:'Customer Site - 2.3 km',status:'Customer Visit',went:'10:00',back:'14:00',totalDist:'4.6 km',tasks:[{title:'Client file update',assigned:'08:00',assignedBy:'Anjali',status:'Completed',completed:'14:30',duration:'6h 30m',days:0,note:'Poora din laga, par same day complete'}],visits:[{type:'Customer Visit',place:'Gupta Store, Sadhaura',went:'10:00',back:'14:00',report:'File update karke aayi, client satisfied'}],complaints:[]},
+{id:'u3',name:'Rohit Verma',email:'rohit@company.com',role:'employee',team:'Beta',adminId:'a2',salary:22000,working:340,present:300,absent:40,late:8,paidUsed:10,unpaidUsed:5,loc:'On Campus',checkIn:'09:15',checkOut:'-',today:'4h 00m',dist:'On Campus - 1.1 km',status:'On Campus',went:'09:30',back:'-',totalDist:'2.2 km',tasks:[{title:'Field work - Data collect',assigned:'08:00',assignedBy:'Arjun',status:'Pending',completed:'-',duration:'-',days:1,note:'Abhi pending hai - 1 din ho gaya'}],visits:[{type:'On Campus',place:'College Campus',went:'09:30',back:'-',report:'Campus me data collect kar raha hoon'}],complaints:[]},
+{id:'u4',name:'Amit Patel',email:'amit@company.com',role:'employee',team:'Beta',adminId:'a2',salary:24000,working:340,present:318,absent:22,late:5,paidUsed:7,unpaidUsed:2,loc:'Inside Company',checkIn:'09:05',checkOut:'-',today:'6h 00m',dist:'Inside - 60m',status:'Inside Company',went:'-',back:'-',totalDist:'0.6 km',tasks:[],visits:[],complaints:[]},
+{id:'u5',name:'Sneha Rao',email:'sneha@company.com',role:'employee',team:'Gamma',adminId:'a3',salary:26000,working:340,present:322,absent:18,late:3,paidUsed:5,unpaidUsed:1,loc:'Off-Site',checkIn:'09:25',checkOut:'-',today:'3h 20m',dist:'Off-Site - 5.0 km',status:'Off-Site',went:'10:15',back:'-',totalDist:'10.0 km',tasks:[{title:'Market survey',assigned:'08:00',assignedBy:'Neha',status:'In Progress',completed:'-',duration:'-',days:0,note:'Chal raha hai'}],visits:[{type:'Off-Site',place:'Main Market',went:'10:15',back:'-',report:'Survey chal raha hai'}],complaints:[]},
+{id:'u6',name:'Vikash Yadav',email:'vikash@company.com',role:'employee',team:'Gamma',adminId:'a3',salary:23000,working:340,present:315,absent:25,late:6,paidUsed:8,unpaidUsed:3,loc:'Location OFF',checkIn:'-',checkOut:'-',today:'0h',dist:'Unknown',status:'Location OFF',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[]},
+];
+let RULES={workStart:'09:00',workEnd:'18:00',paidTotal:10,unpaidTotal:5,office:'Cyber Shield HQ, Yamunanagar',radius:'200m'};
+let me=null, globeFilter='all';
+let SYSTEM_LOCKED=false; let LOCK_REASON='';
+function isLocked(){ return SYSTEM_LOCKED; }
+function switchTab(t){ document.getElementById('signinBox').classList.toggle('hide', t!=='signin'); document.getElementById('signupBox').classList.toggle('hide', t!=='signup'); }
+function msg(t,ok){ let m=document.getElementById('loginMsg'); m.innerText=t; m.className='msg'+(ok?' ok':''); }
+function quick(email){ document.getElementById('inEmail').value=email; document.getElementById('inPass').value='12345678'; doSignIn(); }
+async function doSignUp(){ let name=document.getElementById('upName').value.trim(), email=document.getElementById('upEmail').value.trim(), pass=document.getElementById('upPass').value; if(!name||!email||pass.length<6){ msg('Name, Email aur min 6 Password daalo'); return; } if(fbReady){ try{ let cred=await auth.createUserWithEmailAndPassword(email,pass); let r=email===SUPER_ADMIN_EMAIL?'super_admin':'employee'; await db.collection('users').doc(cred.user.uid).set({name:name,email:email,role:r,createdAt:firebase.firestore.FieldValue.serverTimestamp()}); msg('Account ban gaya ✅ Ab Sign In karo.',true); switchTab('signin'); return; }catch(e){ msg(e.message); return; } } EMP.push({id:'u'+Date.now(),name:name,email:email,role:'employee',team:'Alpha',adminId:'a1',salary:25000,working:340,present:340,absent:0,late:0,paidUsed:0,unpaidUsed:0,loc:'Inside Company',checkIn:'09:00',checkOut:'-',today:'0h',dist:'Inside',status:'Inside Company',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[]}); msg('Demo me Account ban gaya ✅',true); switchTab('signin'); }
+async function doSignIn(){ if(SYSTEM_LOCKED && document.getElementById('inEmail').value.trim().toLowerCase()!==SUPER_ADMIN_EMAIL.toLowerCase()){ msg('🔒 SYSTEM LOCKED BY SUPER ADMIN - Abhi login band hai. Reason: '+LOCK_REASON); return; }  let email=document.getElementById('inEmail').value.trim(), pass=document.getElementById('inPass').value; if(!email||!pass){ msg('Email aur Password daalo'); return; } if(fbReady){ try{ let cred=await auth.signInWithEmailAndPassword(email,pass); let doc=await db.collection('users').doc(cred.user.uid).get(); let data=doc.exists?doc.data():{}; let role=data.role||(email===SUPER_ADMIN_EMAIL?'super_admin':'user'); await db.collection('audit_logs').add({email:email,role:role,action:'LOGIN',time:firebase.firestore.FieldValue.serverTimestamp()}); openPortal({name:data.name||email.split('@')[0],email:email,role:role,id:cred.user.uid}); return; }catch(e){ msg(e.message); return; } } let f=EMP.find(e=>e.email.toLowerCase()===email.toLowerCase()); if(!f){ msg('Demo me nahi mila. Demo button dabao - Vinayak / Anjali / Arjun / Neha / Rahul'); return; } openPortal(f); }
+function openPortal(u){ let f=EMP.find(e=>e.email.toLowerCase()===u.email.toLowerCase()); if(!f){ f={id:u.id||'u'+Date.now(),name:u.name||u.email,email:u.email,role:u.role||'employee',team:'Alpha',adminId:'a1',salary:25000,working:340,present:340,absent:0,late:0,paidUsed:0,unpaidUsed:0,loc:'Inside Company',checkIn:'09:00',checkOut:'-',today:'0h',dist:'Inside',status:'Inside Company',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[]}; EMP.push(f); } else if(u.role) f.role=u.role; me=f; document.getElementById('loginPage').classList.add('hide'); document.getElementById('portalPage').classList.remove('hide'); document.getElementById('logoutBtn').classList.remove('hide'); document.getElementById('whoBadge').innerText=me.name+' - '+me.role; buildTabs(); showTab('dashboard'); }
+async function forgotPass(){ let email=document.getElementById('inEmail').value.trim(); if(!email){ msg('Pehle Email daalo'); return; } if(fbReady){ try{ await auth.sendPasswordResetEmail(email); msg('Reset link bhej diya ✅',true); }catch(e){ msg(e.message); } } else msg('Demo Mode - Firebase Config dalne ke baad reset jayega'); }
+function logout(){ if(fbReady) auth.signOut(); me=null; document.getElementById('portalPage').classList.add('hide'); document.getElementById('loginPage').classList.remove('hide'); document.getElementById('logoutBtn').classList.add('hide'); document.getElementById('whoBadge').innerText='Not Logged In'; }
+function buildTabs(){ let tabs=[]; if(me.role==='super_admin') tabs=[['dashboard','Dashboard'],['globe','🌍 Globe - Live Location'],['team','All Teams'],['tasks','Tasks + Progress'],['visit','Visit Log'],['report','Progress Report'],['bulletin','📢 Bulletin'],['my','My Record'],['location','Live Location'],['complaints','Complaints'],['leave','Leave'],['rules','Company Rules']]; else if(me.role==='admin') tabs=[['dashboard','Dashboard'],['team','My Team'],['tasks','My Team Tasks'],['visit','My Team Visit'],['report','My Team Report'],['bulletin','📢 Bulletin'],['my','My Record'],['location','My Team Location'],['complaints','Complaints'],['leave','Leave']]; else tabs=[['dashboard','Dashboard'],['bulletin','📢 Bulletin'],['my','My Record'],['tasks','My Tasks'],['visit','My Visit + Report'],['report','My Report'],['location','My Location'],['complaints','My Complaints'],['leave','My Leave']]; if(!tabs.find(x=>x[0]==='bulletin')) tabs.splice(1,0,['bulletin','📢 Bulletin']);
+  document.getElementById('tabs').innerHTML = (me.role==='super_admin' ? `<button onclick="toggleSystemLock()" style="background:${SYSTEM_LOCKED?'#ff4d4d':'#2ecc71'};color:#fff">${SYSTEM_LOCKED?'🔓 Unlock System':'🔒 Lock All System'}</button>` : '') + tabs.map(t=>`<button onclick="showTab('${t[0]}')" id="tb-${t[0]}">${t[1]}</button>`).join(''); }
+function showTab(t){ document.querySelectorAll('#portalPage [id^="tab-"]').forEach(d=>d.classList.add('hide')); let el=document.getElementById('tab-'+t); if(el) el.classList.remove('hide'); document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on')); let tb=document.getElementById('tb-'+t); if(tb) tb.classList.add('on'); renderAll(); }
+function visibleEmps(){ if(!me) return []; if(me.role==='super_admin') return EMP; if(me.role==='admin') return EMP.filter(e=>e.adminId===me.id||e.id===me.id); return EMP.filter(e=>e.id===me.id); }
+function pct(p,w){ return w?Math.round(p/w*100):0; }
+function taskStats(e){ let tot=e.tasks.length, done=e.tasks.filter(t=>t.status==='Completed').length; return {tot:tot,done:done,pct: tot?Math.round(done/tot*100):0}; }
+function renderAll(){ if(SYSTEM_LOCKED){ document.getElementById('lockBanner').classList.remove('hide'); document.getElementById('lockReasonTxt').innerText=LOCK_REASON||'Maintenance'; } else { document.getElementById('lockBanner').classList.add('hide'); }  if(!me) return; document.getElementById('greet').innerText='Welcome, '+me.name; document.getElementById('greetSub').innerText='Role: '+me.role+' | Team: '+me.team+' | Working: '+RULES.workStart+' - '+RULES.workEnd+' | Office: '+RULES.office; document.getElementById('roleBadge').innerText=me.role.toUpperCase();
+ document.getElementById('ruleNote').innerHTML = employeeBanner() + '<br>' + (document.getElementById('ruleNote').innerHTML || ''); document.getElementById('ruleNote').innerHTML = me.role==='super_admin' ? '<b>👑 Super Admin - Vinayak Sharma:</b> Globe se sabki Live Location dekh sakte ho - 3 Admin + Unki 3 Team. Kisi bhi bande ka Task, Visit, Progress Report dekh sakte ho. Sab badal sakte ho.' : me.role==='admin' ? '<b>🛡️ Admin - '+me.team+' Team:</b> Sirf apni Team dekh sakte ho. Apni Team ke har Employee ko daily Task doge. Globe NAHI dekh sakte - Globe sirf Super Admin ka hai.' : '<b>👤 Employee:</b> Apna Task complete karo, apni Visit Report khud banao. Admin aur Super Admin check karenge.';
+ let vis=visibleEmps(); let totP=vis.reduce((a,e)=>a+e.present,0);
+ document.getElementById('stats').innerHTML=`<div class="stat"><b>${vis.length}</b><span>Log Jinhe Tum Dekh Sakte Ho</span></div><div class="stat"><b>${totP}</b><span>Total Present Days</span></div><div class="stat"><b>${EMP.filter(e=>e.role==='admin').length} Admin</b><span>3 Admin - Alpha / Beta / Gamma</span></div><div class="stat"><b>${me.present} / ${me.working}</b><span>Tumhari Attendance - ${pct(me.present,me.working)}%</span></div>`;
+ // Team cards - Super Admin ke liye 3 team, Admin ke liye apni 1 team
+ let teams = me.role==='super_admin' ? ['Alpha','Beta','Gamma'] : me.role==='admin' ? [me.team] : [me.team];
+ document.getElementById('teamCards').innerHTML = teams.map(tm=>{ let mem=EMP.filter(e=>e.team===tm); let adm=EMP.find(e=>e.role==='admin'&&e.team===tm); let done=mem.reduce((a,e)=>a+taskStats(e).done,0), tot=mem.reduce((a,e)=>a+taskStats(e).tot,0); return `<div class="kv"><h3>Team ${tm} - Admin: ${adm?adm.name:'-'}</h3>Members: <b>${mem.length}</b> | Tasks: <b>${done}/${tot} Complete</b> | Progress: <b>${tot?Math.round(done/tot*100):0}%</b><div class="bar"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div>${mem.map(e=>`<div style="margin-top:6px">• ${e.name} - ${e.status} - ${e.dist} - Task ${taskStats(e).done}/${taskStats(e).tot}</div>`).join('')}</div>`; }).join('');
+ document.getElementById('chart').innerHTML = vis.map(e=>`<div style="margin:8px 0"><div class="flex" style="justify-content:space-between"><span>${e.name} (${e.team})</span><span>${e.present}/${e.working} - ${pct(e.present,e.working)}%</span></div><div class="bar"><i style="width:${pct(e.present,e.working)}%"></i></div></div>`).join('');
+ document.getElementById('rulesBox').innerHTML=`Working: <b>${RULES.workStart} - ${RULES.workEnd}</b><br>Paid: <b>${RULES.paidTotal}</b> | Unpaid: <b>${RULES.unpaidTotal}</b><br>Office: ${RULES.office}<br>Rule: 1 Task / Day = Same Day Complete karna hi hai. Location OFF = Auto-Absent.`;
+ renderGlobe(); renderTeam(); renderTasks(); renderVisit(); renderReport(); renderMy(); renderBulletin(); renderLoc(); renderComplaints(); renderLeave(); renderRules(); }
+function filterGlobe(f){ globeFilter=f; renderGlobe(); }
+function renderGlobe(){ if(me.role!=='super_admin'){ document.getElementById('globePins').innerHTML='<p>Globe sirf Super Admin dekh sakta hai.</p>'; document.getElementById('globeTable').innerHTML=''; return; } let list=EMP.filter(e=>{ if(globeFilter==='all') return true; if(globeFilter==='Admin') return e.role==='admin'; return e.team===globeFilter; }); document.getElementById('globePins').innerHTML=list.map(e=>`<span class="pin">${e.status==='Inside Company'?'🏢':e.status==='Customer Visit'?'👥':e.status==='On Campus'?'🎓':e.status==='Off-Site'?'🚗':'📴'} ${e.name} - ${e.status}<br><span style="font-weight:400">${e.dist} | Went ${e.went} | Back ${e.back} | Total ${e.totalDist}</span></span>`).join(''); document.getElementById('globeTable').innerHTML=`<div class="kv"><h3>🌍 Globe Table - Team-wise - Sabki Location - Is Time Pe Kahan Hai</h3><table><tr><th>Name</th><th>Role / Team</th><th>Abhi Kahan Hai?</th><th>Kab Gaya / Kab Aaya</th><th>Distance / Total Work</th><th>Task Progress</th></tr>${list.map(e=>`<tr><td>${e.name}<br><span class="muted">${e.email}</span></td><td>${e.role} / ${e.team}</td><td><span class="dot ${e.status==='Inside Company'?'g':e.status==='Location OFF'?'r':'y'}"></span> <b>${e.status}</b><br>${e.dist}</td><td>Gaya: <b>${e.went}</b><br>Aaya: <b>${e.back}</b><br>Check-In: ${e.checkIn} | Today: ${e.today}</td><td>${e.dist}<br>Total: <b>${e.totalDist}</b></td><td>${taskStats(e).done}/${taskStats(e).tot} - ${taskStats(e).pct}%</td></tr>`).join('')}</table><p class="muted">Super Admin is table se kisi bhi Admin / Employee pe click karke nahi, par poori Team ko ek saath dekh sakta hai. Admin ko ye Globe nahi dikhega.</p></div>`; }
+function renderTeam(){ let _lockBtn = me.role==='super_admin' ? `<button class="btn2" style="background:${SYSTEM_LOCKED?'#ff4d4d':'#2ecc71'};color:#fff" onclick="toggleSystemLock()">${SYSTEM_LOCKED?'🔓 Unlock System':'🔒 Lock All System'}</button><button class="btn2" onclick="addAdminBySuper()">+ Add New Admin (Increase Admin Team)</button>` : ''; let _addEmpBtn = (me.role==='admin'||me.role==='super_admin') ? `<button class="btn2" onclick="addEmployeeByAdmin()">+ Add Employee To My Team</button>` : '';  let q=(document.getElementById('searchBox')?.value||'').toLowerCase(); let vis=visibleEmps().filter(e=>e.name.toLowerCase().includes(q)||e.team.toLowerCase().includes(q)); if(me.role==='employee'){ document.getElementById('teamBox').innerHTML='<div class="kv"><b>Access Denied</b> - Team ka data sirf Super Admin aur Admin dekh sakte hain.</div>'; return; } document.getElementById('teamBox').innerHTML=`<div class="flex" style="margin-bottom:12px">${_lockBtn} ${_addEmpBtn} ${me.role==='super_admin'?'<span class="muted">Super Admin: Admin Team badha sakta hai + System Lock kar sakta hai</span>': me.role==='admin'?'<span class="muted">Admin: Sirf apni Team me Employee badha sakta hai - Dusri Team me nahi</span>':''}</div><div class="kv" style="margin-bottom:12px"><h3>🔒 System Status: ${SYSTEM_LOCKED?'LOCKED - Sab Band Hai':'UNLOCKED - Sab Chal Raha Hai'}</h3>${SYSTEM_LOCKED?'Reason: '+LOCK_REASON+' | Sirf Super Admin khol sakta hai':''}</div><table><tr><th>Name</th><th>Team / Admin</th><th>Abhi Kahan</th><th>Salary</th><th>Present</th><th>Task</th><th>Visit</th></tr>${vis.map(e=>`<tr><td>${e.name}<br><span class="muted">${e.email} - ${e.role}</span></td><td>${e.team} ${e.role==='employee'?'(Admin: '+(EMP.find(a=>a.id===e.adminId)?.name||'-')+')':''}</td><td>${e.status}<br>${e.dist}</td><td>₹${e.salary}</td><td>${e.present}/${e.working}</td><td>${taskStats(e).done}/${taskStats(e).tot}</td><td>${e.visits.length} visit</td></tr>`).join('')}</table>`; }
+function addEmp(){ if(me.role!=='super_admin'){ alert('Sirf Super Admin Add kar sakta hai'); return; } let n=prompt('Employee Name'); if(!n) return; let tm=prompt('Team - Alpha / Beta / Gamma','Alpha'); let adm=EMP.find(e=>e.role==='admin'&&e.team===tm); EMP.push({id:'u'+Date.now(),name:n,email:'new@company.com',role:'employee',team:tm||'Alpha',adminId:adm?adm.id:'a1',salary:25000,working:340,present:340,absent:0,late:0,paidUsed:0,unpaidUsed:0,loc:'Inside Company',checkIn:'09:00',checkOut:'-',today:'0h',dist:'Inside',status:'Inside Company',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[]}); renderAll(); }
+// ===== TASKS - Admin daily task dega, Employee complete karega, Time track hoga =====
+function renderTasks(){ let vis = me.role==='super_admin' ? EMP : me.role==='admin' ? EMP.filter(e=>e.adminId===me.id||e.id===me.id) : [me]; let html=''; if(me.role!=='employee'){ html+=`<div class="kv" style="margin-bottom:12px"><h3>📝 Daily Task Assign Karo - Admin / Super Admin</h3><p class="muted">Subah 08:00 baje Task doge. Employee ko same day complete karna hai. Kitni der me complete kiya, ye auto-track hoga.</p><select id="taskUser">${vis.filter(e=>e.role==='employee').map(e=>`<option value="${e.id}">${e.name} - Team ${e.team}</option>`).join('')}</select><input id="taskTitle" placeholder="Task likho - jaise Morning attendance report"><button class="btn" onclick="assignTask()">Assign Task - 08:00</button></div>`; } html+= vis.map(e=>`<div class="kv" style="margin-bottom:10px"><b>${e.name}</b> - Team ${e.team} - Progress ${taskStats(e).pct}% (${taskStats(e).done}/${taskStats(e).tot})<br>${e.tasks.map((t,i)=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px">📌 <b>${t.title}</b> - Assigned: <b>${t.assigned}</b> by ${t.assignedBy} | Status: <b>${t.status}</b><br>Completed: <b>${t.completed}</b> | Laga Time: <b>${t.duration}</b> | Laga Din: <b>${t.days} din</b> ${t.days>0?'<b style="color:#ff4d4d">- Late! 1 din me complete karna tha</b>':'<span style="color:#2ecc71">- Same Day ✅</span>'}<br>Note: ${t.note} ${me.role==='employee'&&t.status!=='Completed'?`<button class="btn2" onclick="completeTask('${e.id}',${i})">✅ Complete Karo - Abhi</button>`:''} ${me.role!=='employee'?`<button class="btn2" onclick="checkTask('${e.id}',${i})">Check</button>`:''}</div>`).join('')||'<span class="muted">Koi Task nahi hai abhi.</span>'}</div>`).join(''); document.getElementById('taskBox').innerHTML=html; }
+function assignTask(){ if(SYSTEM_LOCKED){ alert('🔒 System Locked hai - Task nahi de sakte'); return; }  let uid=document.getElementById('taskUser').value; let title=document.getElementById('taskTitle').value.trim(); if(!title){ alert('Task likho'); return; } let e=EMP.find(x=>x.id===uid); let now=new Date(); let tm=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); e.tasks.push({title:title,assigned:tm,assignedBy:me.name,status:'Pending',completed:'-',duration:'-',days:0,note:'Assigned - Pending'}); renderAll(); alert('Task de diya - '+e.name+' ko - '+title); }
+function completeTask(uid,idx){ let e=EMP.find(x=>x.id===uid); let t=e.tasks[idx]; let now=new Date(); let tm=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); // Duration - assigned 08:00 se ab tak ka approx
+ let assignedHour=parseInt(t.assigned.split(':')[0])||8; let nowHour=now.getHours(); let diff=Math.max(0, nowHour-assignedHour); t.status='Completed'; t.completed=tm; t.duration=diff+'h '+(now.getMinutes())+'m'; t.days = (nowHour>=18)?1:0; t.note='Employee ne complete kiya - '+tm+' pe'; renderAll(); alert('Task Complete ✅ - Laga Time: '+t.duration); }
+function checkTask(uid,idx){ let e=EMP.find(x=>x.id===uid); let t=e.tasks[idx]; alert(e.name+' - Task: '+t.title+'\nAssigned: '+t.assigned+' by '+t.assignedBy+'\nStatus: '+t.status+'\nCompleted: '+t.completed+'\nLaga Time: '+t.duration+'\nLaga Din: '+t.days+' din'); }
+
+
+
+// ===== V5 - BULLETIN - Admin / Super Admin can send Important News =====
+let BULLETINS=[
+{title:"Welcome to Cyber Shield 3.0 Live", msg:"All Employees - Please submit Today's Progress Report within Working Hours (09:00 - 18:00).", type:"Important", by:"Vinayak Sharma (Super Admin)", scope:"All Teams", time:"Today, 09:00", pinned:true},
+{title:"Server Maintenance on Sunday", msg:"Server will be down on Sunday 10:00 AM - 12:00 PM. Please save your work before that.", type:"Server Down", by:"Vinayak Sharma (Super Admin)", scope:"All Teams", time:"Yesterday, 18:00", pinned:false},
+];
+function bulletinIcon(type){ if(type==='Holiday') return '🏖️'; if(type==='Off') return '🚫'; if(type==='Server Down') return '🖥️'; if(type==='Event') return '🎉'; if(type==='Urgent') return '🚨'; return '📢'; }
+function bulletinColor(type){ if(type==='Holiday') return '#2ecc71'; if(type==='Off') return '#ff4d4d'; if(type==='Server Down') return '#ff7a00'; if(type==='Event') return '#3b82f6'; if(type==='Urgent') return '#ff4d4d'; return '#ffaa00'; }
+function sendBulletin(){
+  if(me.role!=='admin' && me.role!=='super_admin'){ alert('❌ Employee Bulletin nahi bhej sakta. Sirf Admin / Super Admin bhej sakte hain.'); return; }
+  let title=document.getElementById('bulTitle')?.value.trim();
+  let msg=document.getElementById('bulMsg')?.value.trim();
+  let type=document.getElementById('bulType')?.value;
+  let scope=document.getElementById('bulScope')?.value;
+  if(!title || !msg){ alert('Title aur Message dono likho'); return; }
+  let realScope = me.role==='super_admin' ? (scope||'All Teams') : 'Team '+me.team+' Only';
+  // Admin can only send to his own team - Super Admin can send to All or any team
+  let b={title:title, msg:msg, type:type, by: me.name+' ('+(me.role==='super_admin'?'Super Admin':'Admin - Team '+me.team)+')', scope:realScope, time:new Date().toLocaleString([], {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}), pinned: type==='Urgent' || type==='Holiday'};
+  BULLETINS.unshift(b);
+  if(db){ db.collection('bulletins').add({title:title,msg:msg,type:type,scope:realScope,by:b.by,time:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{}); }
+  document.getElementById('bulTitle').value=''; document.getElementById('bulMsg').value='';
+  renderAll(); alert('📢 Bulletin Bhej Diya ✅ - '+realScope+' ko dikhega');
+}
+function deleteBulletin(idx){
+  if(me.role!=='admin' && me.role!=='super_admin'){ alert('Employee Bulletin delete nahi kar sakta'); return; }
+  if(!confirm('Ye Bulletin delete kar dun?')) return;
+  BULLETINS.splice(idx,1); renderAll();
+}
+function visibleBulletins(){
+  if(me.role==='super_admin') return BULLETINS;
+  if(me.role==='admin') return BULLETINS.filter(b=> b.scope==='All Teams' || b.scope.includes(me.team) || b.scope==='Team '+me.team+' Only');
+  // Employee - only All Teams + his team
+  return BULLETINS.filter(b=> b.scope==='All Teams' || b.scope.includes(me.team) || b.scope==='Team '+me.team+' Only');
+}
+function renderBulletin(){
+  let vis = visibleBulletins();
+  let top = vis.slice(0,3);
+  let topHtml = top.map(b=>`<div style="background:${bulletinColor(b.type)};color:#fff;border-radius:12px;padding:12px;margin-bottom:8px"><b>${bulletinIcon(b.type)} ${b.title} - ${b.type}</b><br>${b.msg}<br><span style="font-size:12px;opacity:.9">By ${b.by} | For ${b.scope} | ${b.time} ${b.pinned?'| 📌 Pinned':''}</span></div>`).join('') || '<p class="muted">Koi Bulletin nahi hai.</p>';
+  let el=document.getElementById('bulletinTop'); if(el) el.innerHTML=topHtml;
+  let form='';
+  if(me.role==='admin' || me.role==='super_admin'){
+    form=`<div class="kv" style="margin-bottom:12px;border:2px solid #ffaa00"><h3>📢 New Bulletin Bhejo - ${me.role==='super_admin'?'Super Admin - Sabko Bhej Sakte Ho':'Admin - Sirf Apni Team ('+me.team+') Ko Bhej Sakte Ho'}</h3><p class="muted">Example: Today Holiday hai / Today Off hai / Server Not Working / Event hai</p><label>Bulletin Title</label><input id="bulTitle" placeholder="Example: Today Holiday - Office Closed"><label>Type</label><select id="bulType"><option>Holiday</option><option>Off</option><option>Server Down</option><option>Event</option><option>Important</option><option>Urgent</option></select>${me.role==='super_admin'?`<label>Kisko Bhejna Hai?</label><select id="bulScope"><option>All Teams</option><option>Team Alpha Only</option><option>Team Beta Only</option><option>Team Gamma Only</option><option>Team Delta Only</option></select>`:`<p class="muted">Ye Bulletin sirf <b>Team ${me.team}</b> ko jayega. Dusri Team ko nahi jayega.</p><input type="hidden" id="bulScope" value="Team ${me.team} Only">`}<label>Message</label><textarea id="bulMsg" placeholder="Example: Aaj Holiday hai, koi Employee office nahi aayega. Kal 09:00 baje sab wapas aayenge."></textarea><div class="flex" style="margin-top:10px"><button class="btn2" onclick="quickBulletin('Holiday')">🏖️ Today Holiday</button><button class="btn2" onclick="quickBulletin('Off')">🚫 Today Off</button><button class="btn2" onclick="quickBulletin('Server Down')">🖥️ Server Not Working</button><button class="btn2" onclick="quickBulletin('Event')">🎉 Event Today</button></div><button class="btn" onclick="sendBulletin()">📢 Send Bulletin →</button></div>`;
+  } else {
+    form=`<div class="kv" style="margin-bottom:12px"><b>👤 Employee - Bulletin sirf dekh sakta hai, bhej nahi sakta.</b><br>Bulletin bhej na Admin / Super Admin ka kaam hai. Tumhe yahan sab Bulletin dikhenge.</div>`;
+  }
+  let list = vis.map((b,idx)=>`<div class="kv" style="margin-bottom:10px;border-left:5px solid ${bulletinColor(b.type)}"><b>${bulletinIcon(b.type)} ${b.title}</b> <span class="badge" style="background:${bulletinColor(b.type)}">${b.type}</span> ${b.pinned?'<span class="badge">📌 Pinned</span>':''}<br>${b.msg}<br><span class="muted">By ${b.by} | For ${b.scope} | ${b.time}</span><br>${(me.role==='admin'||me.role==='super_admin')?`<button class="btn2" onclick="deleteBulletin(${BULLETINS.indexOf(b)})">Delete</button>`:''}</div>`).join('') || '<div class="kv">Koi Bulletin nahi.</div>';
+  let box=document.getElementById('bulletinBox'); if(box) box.innerHTML=form+list;
+}
+function quickBulletin(type){
+  let map={Holiday:{t:'Today Holiday - Office Closed',m:'Aaj Holiday hai. Koi Employee office nahi aayega. Kal 09:00 baje sab wapas aayenge.'},Off:{t:'Today Off - No Work Today',m:'Aaj Off hai. Koi Task nahi hoga. Kal se kaam phir se shuru hoga.'},'Server Down':{t:'Server Not Working Today',m:'Aaj Server kaam nahi kar raha hai. Koi bhi Employee system me kaam nahi karega jab tak Server theek nahi ho jata. Super Admin theek kar rahe hain.'},Event:{t:'Event Today - All Must Join',m:'Aaj Company Event hai. Sab Employees 11:00 baje Hall me aayenge.'}};
+  let v=map[type]; if(!v) return;
+  document.getElementById('bulTitle').value=v.t; document.getElementById('bulMsg').value=v.m; document.getElementById('bulType').value=type;
+}
+
+// ===== V4 - LOCK + ADD TEAM + AUTO REPORT (Only Admin/Super can edit) =====
+function toggleSystemLock(){
+  if(!me || me.role!=='super_admin'){ alert('Sirf Super Admin System Lock kar sakta hai'); return; }
+  if(!SYSTEM_LOCKED){
+    let r=prompt('Lock karne ka Reason likho - jaise Maintenance / Holiday / Emergency','Maintenance');
+    if(r===null) return;
+    SYSTEM_LOCKED=true; LOCK_REASON=r||'Maintenance';
+    if(db){ db.collection('settings').doc('system').set({locked:true, reason:LOCK_REASON, lockedBy:me.name, lockedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{}); }
+    alert('🔒 SYSTEM LOCKED - Ab koi Employee / Admin login nahi kar payega, koi Task / Visit / Report nahi hoga. Sirf tum khol sakte ho.');
+  } else {
+    SYSTEM_LOCKED=false; LOCK_REASON='';
+    if(db){ db.collection('settings').doc('system').set({locked:false, reason:'', unlockedBy:me.name}).catch(()=>{}); }
+    alert('🔓 SYSTEM UNLOCKED - Sab phir se chalega.');
+  }
+  renderAll();
+}
+function addEmployeeByAdmin(){
+  if(me.role!=='admin' && me.role!=='super_admin'){ alert('Sirf Admin / Super Admin Add kar sakte hain'); return; }
+  let n=prompt('New Employee ka Name likho'); if(!n) return;
+  let tm = me.role==='admin' ? me.team : (prompt('Kis Team me daalna hai? Alpha / Beta / Gamma','Alpha')||'Alpha');
+  let adm = EMP.find(e=>e.role==='admin'&&e.team===tm);
+  if(!adm){ alert('Is Team ka Admin nahi mila'); return; }
+  EMP.push({id:'u'+Date.now(),name:n,email:n.toLowerCase().replace(/ /g,'.')+'@company.com',role:'employee',team:tm,adminId:adm.id,salary:25000,working:340,present:340,absent:0,late:0,paidUsed:0,unpaidUsed:0,loc:'Inside Company',checkIn:'09:00',checkOut:'-',today:'0h',dist:'Inside',status:'Inside Company',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[],todayReports:[]});
+  renderAll(); alert('✅ Employee Add ho gaya - '+n+' - Team '+tm+' - Admin: '+adm.name);
+}
+function addAdminBySuper(){
+  if(me.role!=='super_admin'){ alert('Sirf Super Admin Admin badha sakta hai - Admin Team badhana sirf Super Admin ka kaam hai'); return; }
+  let n=prompt('New Admin ka Name likho'); if(!n) return;
+  let tm=prompt('New Admin ki Team ka naam - jaise Delta / Alpha / Beta / Gamma','Delta');
+  if(!tm) return;
+  EMP.push({id:'a'+Date.now(),name:n,email:n.toLowerCase().replace(/ /g,'.')+'@company.com',role:'admin',team:tm,salary:45000,working:340,present:340,absent:0,late:0,paidUsed:0,unpaidUsed:0,loc:'Inside Company',checkIn:'09:00',checkOut:'-',today:'0h',dist:'Inside',status:'Inside Company',went:'-',back:'-',totalDist:'0 km',tasks:[],visits:[],complaints:[],todayReports:[]});
+  renderAll(); alert('✅ New Admin Add ho gaya - '+n+' - Team '+tm+' - Ab is Admin ke neeche Employee add honge');
+}
+function promoteToAdmin(empId){
+  if(me.role!=='super_admin'){ alert('Sirf Super Admin promote kar sakta hai'); return; }
+  let e=EMP.find(x=>x.id===empId); if(!e) return;
+  if(!confirm(e.name+' ko Admin bana dun? Team '+e.team+' ka Admin ban jayega')) return;
+  e.role='admin'; e.salary=45000; renderAll(); alert('✅ '+e.name+' ab Admin ban gaya - Team '+e.team);
+}
+// Auto Report - Employee ke daily work se khud banegi, Employee edit nahi kar sakta, sirf Admin/Super kar sakte hain
+function autoReportFor(e){
+  let ts = (typeof taskStats==='function') ? taskStats(e) : {done:0,tot:0,pct:0};
+  let todayTasks = e.tasks.map(tt=>tt.title+' - '+tt.status+' - '+tt.duration).join(' | ') || 'No Task Today';
+  let todayVisits = e.visits.map(v=>v.type+' - '+v.place+' - '+v.went+' to '+v.back).join(' | ') || 'No Visit Today';
+  let rep = e.todayReports && e.todayReports.length ? e.todayReports[e.todayReports.length-1] : null;
+  return {date:new Date().toLocaleDateString(), checkIn:e.checkIn, checkOut:e.checkOut, todayHours:e.today, status:e.status, dist:e.dist, totalDist:e.totalDist, went:e.went, back:e.back, tasks:todayTasks, visits:todayVisits, taskDone:ts.done, taskTotal:ts.tot, taskPct:ts.pct, present:e.present, working:e.working, note: rep?rep.tasks+' | '+rep.note:'Auto - Employee ne aaj ka kaam submit kiya', photo: rep?rep.photo:'', lat: rep?rep.lat:'-', lng: rep?rep.lng:'-', locked: true};
+}
+function editAutoReport(empId){
+  if(me.role!=='admin' && me.role!=='super_admin'){ alert('❌ Employee Report me change nahi kar sakta. Sirf Admin / Super Admin change kar sakte hain.'); return; }
+  let e=EMP.find(x=>x.id===empId); if(!e) return;
+  let cur = e.todayReports && e.todayReports.length ? e.todayReports[e.todayReports.length-1].note : '';
+  let n=prompt('Admin Correction - Report me kya change karna hai? Employee ka Report yahan se hi badlega.\nOld Note: '+cur, cur);
+  if(n===null) return;
+  if(!e.todayReports) e.todayReports=[];
+  if(e.todayReports.length){ e.todayReports[e.todayReports.length-1].note=n; e.todayReports[e.todayReports.length-1].editedBy=me.name+' ('+me.role+')'; }
+  else { e.todayReports.push({date:new Date().toLocaleDateString(), tasks:'Auto Report', note:n, editedBy:me.name}); }
+  renderAll(); alert('✅ Report Update ho gayi - Edited by '+me.name+' (Admin/Super Admin). Employee isko change nahi kar sakta.');
+}
+function employeeTryEdit(){
+  alert('❌ Tum Employee ho - Report me change nahi kar sakte.\nReport Auto-Banti hai tumhare Daily Work se.\nChange sirf Admin / Super Admin kar sakte hain. Admin ko bolo.');
+}
+
+// ===== EMPLOYEE - TODAY'S PROGRESS REPORT + PHOTO + GEO-TAGGING =====
+let empPhotoData = "";
+let empGeo = {lat:"-", lng:"-", time:"-"};
+function captureGeo(){
+  if(!navigator.geolocation){ alert("Geo-location not supported in this browser"); return; }
+  navigator.geolocation.getCurrentPosition((pos)=>{
+    empGeo.lat = pos.coords.latitude.toFixed(6);
+    empGeo.lng = pos.coords.longitude.toFixed(6);
+    empGeo.time = new Date().toLocaleTimeString();
+    let el=document.getElementById('geoStat'); if(el) el.innerText = "📍 Geo-Tagged: Lat "+empGeo.lat+" , Lng "+empGeo.lng+" | Time: "+empGeo.time+" | Accuracy: "+Math.round(pos.coords.accuracy)+"m";
+    alert("Location Tagged ✅\nLat: "+empGeo.lat+"\nLng: "+empGeo.lng);
+  }, (err)=>{ alert("Location permission deni padegi - "+err.message); });
+}
+function onPhotoSelect(input){
+  let f=input.files[0]; if(!f) return;
+  let reader=new FileReader(); reader.onload=(e)=>{ empPhotoData=e.target.result; let img=document.getElementById('photoPreview'); if(img){ img.src=empPhotoData; img.style.display='block'; } document.getElementById('photoStat').innerText="📸 Photo Captured ✅ - "+f.name; }; reader.readAsDataURL(f);
+}
+function submitTodayReport(){ if(SYSTEM_LOCKED){ alert('🔒 System Locked hai - Report nahi bana sakte'); return; } 
+  let tasksDone=document.getElementById('todayTasks')?.value.trim();
+  let hours=document.getElementById('todayHours')?.value.trim();
+  let note=document.getElementById('todayNote')?.value.trim();
+  if(!tasksDone){ alert("Please write - What work did you do today?"); return; }
+  let now=new Date(); let tm=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  // Working Hours check - 09:00 to 18:00
+  let h=now.getHours(); let within = (h>=9 && h<18);
+  let rep = {date: now.toLocaleDateString(), time: tm, tasks: tasksDone, hours: hours||"-", note: note||"", photo: empPhotoData||"", lat: empGeo.lat, lng: empGeo.lng, withinHours: within, status: within ? "Submitted Within Working Hours ✅" : "Submitted After Working Hours ⚠️ - Admin will check"};
+  if(!me.todayReports) me.todayReports=[];
+  me.todayReports.push(rep);
+  // Also add to visits so Admin / Super Admin can see it in Visit + Report
+  me.visits.push({type: me.status, place: "Today's Progress Report - "+me.status, went: me.went, back: tm, report: "Tasks: "+tasksDone+" | Hours: "+hours+" | Note: "+note+" | Geo: "+empGeo.lat+","+empGeo.lng+" | "+rep.status+" | Photo: "+(empPhotoData?"Yes ✅":"No")});
+  renderAll(); alert("Today's Progress Report Submitted ✅\n"+rep.status+"\nAdmin and Super Admin can now check it.");
+}
+function employeeBanner(){
+  if(!me) return "";
+  if(me.role==='employee'){
+    let adm = EMP.find(a=>a.id===me.adminId);
+    return `<div class="note" style="border-color:#00e5ff"><b>👤 Hello, ${me.name} (Employee)</b><br>You are under: <b>${adm?adm.name:'-'} (Admin)</b> | Your Team: <b>Team ${me.team}</b> | Your Super Admin: <b>Vinayak Sharma</b><br>Working Hours: <b>09:00 - 18:00</b> | Today Status: <b>${me.status}</b> | Today: ${me.today}<br><span style="color:#2ecc71">Today's Progress Report aaj hi Working Hours ke andar banana hai. Visit pe Photo + Geo-Tagging karna hai.</span></div>`;
+  }
+  if(me.role==='admin'){
+    return `<div class="note"><b>🛡️ Hello, ${me.name} (Admin - Team ${me.team})</b><br>You report to: <b>Vinayak Sharma (Super Admin)</b> | Your Team: <b>Team ${me.team}</b> | Your Employees: <b>${EMP.filter(e=>e.adminId===me.id).map(e=>e.name).join(', ')}</b></div>`;
+  }
+  if(me.role==='super_admin'){
+    return `<div class="note"><b>👑 Hello, Vinayak Sharma (Super Admin)</b><br>Your Admins: <b>Anjali (Alpha) / Arjun (Beta) / Neha (Gamma)</b> | Total Employees: <b>${EMP.filter(e=>e.role==='employee').length}</b></div>`;
+  }
+  return "";
+}
+
+// ===== VISIT - Employee khud Report banayega =====
+function renderVisit(){ let vis = me.role==='super_admin' ? EMP : me.role==='admin' ? EMP.filter(e=>e.adminId===me.id||e.id===me.id) : [me]; let html=''; if(me.role==='employee'){ html+=`<div class="kv" style="margin-bottom:12px"><h3>📊 Today's Progress Report - Employee - Submit Within Working Hours (09:00 - 18:00)</h3><p class="muted">All in English. Use Language option on top to change language. This report goes to your Admin and Super Admin.</p><label>What work did you do today? (English)</label><textarea id="todayTasks" placeholder="Example: Completed attendance report, Updated 5 client files, Visited Gupta Store"></textarea><label>How many hours did you work today?</label><input id="todayHours" placeholder="Example: 6h 30m"><label>Note / Remark</label><textarea id="todayNote" placeholder="Any issue? Client feedback?"></textarea><div style="margin-top:12px"><b>📸 Visit Photo + 📍 Geo-Tagging</b><p class="muted">If you visited somewhere for work, capture photo of that place and tag location. This proves you were there.</p><input type="file" accept="image/*" capture="camera" onchange="onPhotoSelect(this)" style="margin-top:8px"><span id="photoStat" class="muted">No photo yet</span><img id="photoPreview" style="display:none;width:100%;max-width:320px;border-radius:12px;margin-top:10px"><div class="flex" style="margin-top:10px"><button class="btn2" onclick="captureGeo()">📍 Tag My Current Location (Geo-Tag)</button><span id="geoStat" class="muted">Location not tagged yet</span></div><button class="btn" onclick="submitTodayReport()">Submit Today's Progress Report →</button><p class="muted">Photo + Location will be saved with this report. Admin can check photo, location, time.</p></div></div><div class="kv" style="margin-bottom:12px"><h3>📍 Aaj Kahan Ho? - Visit Report Khud Banao</h3><p class="muted">Tumhe khud batana hai - Kahan gaye, Kab gaye, Kab wapas aaye. Admin check karega.</p><select id="visitType"><option>Inside Company</option><option>On Campus</option><option>Customer Visit</option><option>Off-Site</option></select><input id="visitPlace" placeholder="Kahan gaye - jaise Gupta Store, Sadhaura"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><input id="visitWent" placeholder="Kab gaye - jaise 10:00"><input id="visitBack" placeholder="Kab wapas aaye - jaise 14:00"></div><textarea id="visitReport" placeholder="Report likho - Kya kaam kiya? Client se kya baat hui?"></textarea><button class="btn" onclick="addVisit()">Visit Report Save Karo → Admin ko dikhega</button><div class="flex" style="margin-top:10px"><button class="btn2" onclick="setStatus('Inside Company')">🏢 Inside Company</button><button class="btn2" onclick="setStatus('On Campus')">🎓 On Campus</button><button class="btn2" onclick="setStatus('Customer Visit')">👥 Customer Visit</button><button class="btn2" onclick="setStatus('Off-Site')">🚗 Off-Site</button></div></div>`; } html+= vis.map(e=>`<div class="kv" style="margin-bottom:10px"><b>${e.name}</b> - Team ${e.team} - Abhi: <b>${e.status}</b> - ${e.dist} - Gaya: ${e.went} - Aaya: ${e.back} - Total Distance: <b>${e.totalDist}</b><br>${e.visits.map(v=>`<div style="border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px">📍 <b>${v.type}</b> - ${v.place}<br>Gaya: <b>${v.went}</b> | Wapas: <b>${v.back}</b><br>Report: ${v.report}</div>`).join('')||'<span class="muted">Koi Visit Report nahi hai.</span>'}</div>`).join(''); document.getElementById('visitBox').innerHTML=html; }
+function setStatus(s){ me.status=s; me.loc=s; if(s==='Inside Company'){ me.dist='Inside - 45m'; } else if(s==='On Campus'){ me.dist='On Campus - 1.1 km'; me.went=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); } else if(s==='Customer Visit'){ me.dist='Customer Site - 2.3 km'; me.went=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); } else { me.dist='Off-Site - 3.0 km'; me.went=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); } renderAll(); alert('Status badal diya - '+s+' - Admin aur Super Admin ko dikhega'); }
+function addVisit(){ if(SYSTEM_LOCKED){ alert('🔒 System Locked hai - Visit Report nahi bana sakte'); return; }  let type=document.getElementById('visitType').value, place=document.getElementById('visitPlace').value.trim(), went=document.getElementById('visitWent').value.trim()||new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), back=document.getElementById('visitBack').value.trim()||'-', report=document.getElementById('visitReport').value.trim(); if(!place||!report){ alert('Jagah aur Report likho'); return; } me.visits.push({type:type,place:place,went:went,back:back,report:report}); me.status=type; me.loc=type; me.went=went; me.back=back; me.totalDist='4.6 km'; renderAll(); alert('Visit Report Save ho gayi ✅ - Admin check karega'); }
+// ===== REPORT - Progress Report =====
+function renderReport(){
+  // Auto Report section - will be appended in reportBox after existing loop
+ let vis = me.role==='super_admin' ? EMP : me.role==='admin' ? EMP.filter(e=>e.adminId===me.id||e.id===me.id) : [me]; let html = vis.map(e=>{ let ts=taskStats(e); return `<div class="kv" style="margin-bottom:12px"><h3>📊 Progress Report - ${e.name} - Team ${e.team}</h3><table><tr><th>Cheez</th><th>Report</th></tr><tr><td>Abhi Kahan Hai</td><td><b>${e.status}</b> - ${e.dist} - Gaya ${e.went} - Aaya ${e.back} - Total Distance <b>${e.totalDist}</b></td></tr><tr><td>Check-In / Check-Out</td><td>Check-In <b>${e.checkIn}</b> | Check-Out <b>${e.checkOut}</b> | Today Kaam <b>${e.today}</b></td></tr><tr><td>Attendance</td><td>Present <b>${e.present}/${e.working}</b> - ${pct(e.present,e.working)}% | Absent ${e.absent} | Late ${e.late}</td></tr><tr><td>Task Progress</td><td><b>${ts.done}/${ts.tot} Complete - ${ts.pct}%</b><br>${e.tasks.map(t=>`• ${t.title} - ${t.status} - Assigned ${t.assigned} - Completed ${t.completed} - Laga ${t.duration} - ${t.days} din`).join('<br>')||'Koi Task nahi'}</td></tr><tr><td>Visit Report</td><td>${e.visits.map(v=>`• ${v.type} - ${v.place} - Gaya ${v.went} - Aaya ${v.back} - ${v.report}`).join('<br>')||'Koi Visit nahi'}</td></tr><tr><td>Leave</td><td>Paid ${e.paidUsed}/${RULES.paidTotal} | Unpaid ${e.unpaidUsed}/${RULES.unpaidTotal}</td></tr></table>${me.role==='super_admin'?`<button class="btn2" onclick="superCheck('${e.id}')">👑 Super Admin Visit - Check Karo</button>`:''} ${me.role==='admin'?`<button class="btn2" onclick="superCheck('${e.id}')">🛡️ Admin Check</button>`:''}</div>`; }).join(''); let autoHtml = vis.map(e=>{ let ar=autoReportFor(e); return `<div class="kv" style="margin-bottom:12px;border:2px solid #00e5ff"><h3>🤖 AUTO REPORT - ${e.name} - Team ${e.team} - ${ar.date}</h3><p class="muted">Ye Report khud banti hai - Employee ke Daily Work se. Employee isme change <b>NAHI</b> kar sakta. Sirf Admin / Super Admin change kar sakte hain.</p><table><tr><th>Cheez</th><th>Auto Report</th></tr><tr><td>Today Status</td><td><b>${ar.status}</b> - ${ar.dist} - Gaya ${ar.went} - Aaya ${ar.back} - Total Distance <b>${ar.totalDist}</b></td></tr><tr><td>Check-In / Today Hours</td><td>${ar.checkIn} - ${ar.checkOut} - Today: <b>${ar.todayHours}</b></td></tr><tr><td>Tasks Auto</td><td>${ar.taskDone}/${ar.taskTotal} - ${ar.taskPct}% - ${ar.tasks}</td></tr><tr><td>Visits Auto</td><td>${ar.visits}</td></tr><tr><td>Attendance</td><td>${ar.present}/${ar.working}</td></tr><tr><td>Note</td><td>${ar.note} ${e.todayReports && e.todayReports.length && e.todayReports[e.todayReports.length-1].editedBy ? '<br><b>Edited By: '+e.todayReports[e.todayReports.length-1].editedBy+'</b>' : ''}</td></tr><tr><td>Photo + Geo</td><td>${ar.photo?'<img src="'+ar.photo+'" style="width:120px;border-radius:10px">': 'No Photo'} | Geo: ${ar.lat}, ${ar.lng}</td></tr></table>${(me.role==='admin'||me.role==='super_admin')?`<button class="btn2" onclick="editAutoReport('${e.id}')">✏️ Edit This Report - Admin / Super Admin Only</button> <button class="btn2" onclick="promoteToAdmin('${e.id}')">⬆️ Make Admin (Super Admin Only)</button>`:`<button class="btn2" onclick="employeeTryEdit()">🔒 Edit - Employee Cannot Edit</button>`}</div>`; }).join('');
+  document.getElementById('reportBox').innerHTML = html + '<h2>🤖 Auto Reports - Daily Work Se Khud Bani</h2>' + autoHtml;  }
+function superCheck(id){ let e=EMP.find(x=>x.id===id); alert('✅ Checked by '+me.name+' ('+me.role+')\n'+e.name+' - '+e.status+'\nTask: '+taskStats(e).done+'/'+taskStats(e).tot+'\nTotal Distance: '+e.totalDist+'\nVisit: '+e.visits.length); }
+function renderMy(){ document.getElementById('myBox').innerHTML = employeeBanner();  let e=me; let ts=taskStats(e); document.getElementById('myBox').innerHTML=`<div class="grid2"><div class="kv"><h3>My Record - ${e.name}</h3>Salary: <b>₹${e.salary||'—'}</b><br>Working: ${e.working} | Present: <b>${e.present}</b> | Absent: ${e.absent} | Late: ${e.late}<br>Attendance: <b>${pct(e.present,e.working)}%</b><div class="bar"><i style="width:${pct(e.present,e.working)}%"></i></div><br>Abhi Kahan: <b>${e.status}</b> - ${e.dist}<br>Total Distance: <b>${e.totalDist}</b></div><div class="kv"><h3>Leave + Task</h3>Paid: ${e.paidUsed}/${RULES.paidTotal} - Bachi ${RULES.paidTotal-e.paidUsed}<br>Unpaid: ${e.unpaidUsed}/${RULES.unpaidTotal}<br>Task: ${ts.done}/${ts.tot} - ${ts.pct}%<br>Check-In: ${e.checkIn} | Check-Out: ${e.checkOut} | Today: ${e.today}</div></div><div class="kv" style="margin-top:12px"><h3>Owner + Admin</h3>Owner: <b>Vinayak Sharma - Super Admin</b><br>Your Admin: <b>${EMP.find(a=>a.id===e.adminId)?.name||'-'}</b> - Team ${e.team}</div>`; }
+function renderLoc(){ let vis= me.role==='employee'?[me]:visibleEmps(); let on=vis.filter(e=>e.status==='Inside Company').length, off=vis.filter(e=>e.status==='Location OFF').length; document.getElementById('locStats').innerHTML=`<div class="stat"><b>${on}</b><span>Inside Company</span></div><div class="stat"><b>${vis.filter(e=>e.status==='Customer Visit').length}</b><span>Customer Visit</span></div><div class="stat"><b>${vis.filter(e=>e.status==='On Campus').length}</b><span>On Campus</span></div><div class="stat"><b>${off}</b><span>Location OFF</span></div>`; document.getElementById('locBox').innerHTML=`<div class="kv"><table><tr><th>Name</th><th>Abhi Kahan</th><th>Gaya / Aaya</th><th>Check-In</th><th>Today</th><th>Total Distance</th></tr>${vis.map(e=>`<tr><td>${e.name}</td><td><b>${e.status}</b><br>${e.dist}</td><td>Gaya ${e.went}<br>Aaya ${e.back}</td><td>${e.checkIn}</td><td>${e.today}</td><td>${e.totalDist}</td></tr>`).join('')}</table></div>`; }
+function renderComplaints(){ let visC= me.role==='super_admin'?EMP: me.role==='admin'?EMP.filter(e=>e.adminId===me.id||e.id===me.id):[me]; let html= visC.map(e=>e.complaints.map(c=>`<div class="kv" style="margin-bottom:10px"><b>${e.name}</b> - ${c.t}<br>Status: <b>${c.s}</b> ${c.r?'<br>Reply: '+c.r:''} ${me.role!=='employee'?`<button class="btn2" onclick="replyComp('${e.id}')">Reply</button>`:''}</div>`).join('')).join('')||'<div class="kv">Koi complaint nahi.</div>'; html+= me.role==='employee'?`<div class="kv" style="margin-top:12px"><h3>Complaint Karo</h3><input id="compTitle" placeholder="Complaint title"><button class="btn" onclick="fileComp()">Send</button></div>`:''; document.getElementById('compBox').innerHTML=html; }
+function fileComp(){ let t=document.getElementById('compTitle').value.trim(); if(!t){ alert('Title likho'); return; } me.complaints.push({t:t,s:'Pending',r:''}); renderAll(); alert('Complaint bhej di'); }
+function replyComp(id){ let r=prompt('Reply likho'); if(!r) return; EMP.find(x=>x.id===id).complaints.forEach(c=>{c.r=r;c.s='Resolved';}); renderAll(); }
+function renderLeave(){ let e=me; document.getElementById('leaveBox').innerHTML=`<div class="grid2"><div class="kv"><h3>My Leave</h3>Paid: ${e.paidUsed}/${RULES.paidTotal} - Bachi ${RULES.paidTotal-e.paidUsed}<br>Unpaid: ${e.unpaidUsed}/${RULES.unpaidTotal}</div><div class="kv"><h3>Leave Apply</h3><select id="leaveType"><option>Paid Leave</option><option>Unpaid Leave</option></select><input id="leaveDays" type="number" placeholder="Kitne din"><button class="btn" onclick="applyLeave()">Apply</button></div></div>`; }
+function applyLeave(){ let d=parseInt(document.getElementById('leaveDays').value||'0'); if(!d){ alert('Din likho'); return; } if(document.getElementById('leaveType').value==='Paid Leave') me.paidUsed+=d; else me.unpaidUsed+=d; renderAll(); alert('Leave apply ho gayi'); }
+function renderRules(){ document.getElementById('rulesEdit').innerHTML = me.role!=='super_admin' ? '<div class="kv">Sirf Super Admin badal sakta hai.</div>' : `<div class="kv"><h3>Company Rules - Super Admin Only</h3><label>Working Start</label><input id="rStart" value="${RULES.workStart}"><label>Working End</label><input id="rEnd" value="${RULES.workEnd}"><label>Paid Total</label><input id="rPaid" type="number" value="${RULES.paidTotal}"><button class="btn" onclick="saveRules()">Save Rules</button></div>`; }
+function saveRules(){ RULES.workStart=document.getElementById('rStart').value; RULES.workEnd=document.getElementById('rEnd').value; RULES.paidTotal=parseInt(document.getElementById('rPaid').value)||10; renderAll(); alert('Rules Save'); }
+document.getElementById('inPass')?.addEventListener('keydown',e=>{ if(e.key==='Enter') doSignIn(); });
+</script></body></html>
